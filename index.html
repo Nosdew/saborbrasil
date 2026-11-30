@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Brasil - Cardápio Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones do FontAwesome para melhor visual mobile -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-utensils"></i> Sabor Brasil</h1>
+            <p>Comida caseira feita na hora • Entrega rápida</p>
+            <span class="status-badge"><i class="fas fa-circle"></i> Aberto agora</span>
+        </div>
+    </header>
+
+    <!-- Navegação de Categorias -->
+    <nav class="categories-nav">
+        <button class="cat-btn active" data-category="todos">Todos</button>
+        <button class="cat-btn" data-category="pratos">Pratos Feitos</button>
+        <button class="cat-btn" data-category="lanches">Lanches</button>
+        <button class="cat-btn" data-category="bebidas">Bebidas</button>
+    </nav>
+
+    <!-- Lista de Produtos (Renderizada via JS) -->
+    <main class="container">
+        <div id="menu-list" class="menu-grid"></div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Sabor Brasil</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Rua das Palmeiras, 123 - Centro</p>
+            <p><i class="fas fa-clock"></i> Seg a Dom: 11h00 às 23h00</p>
+            <p class="copyright">&copy; 2026 Sabor Brasil. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do Carrinho -->
+    <button id="cart-fab" class="cart-fab hidden" onclick="toggleCart()">
+        <div class="fab-left">
+            <span id="cart-count" class="badge">0</span>
+            <span>Ver Carrinho</span>
+        </div>
+        <span id="fab-total">R$ 0,00</span>
+    </button>
+
+    <!-- Modal / Gaveta do Carrinho -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Seu Pedido</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+
+            <div id="cart-items" class="cart-items-list">
+                <!-- Itens adicionados aparecem aqui -->
+            </div>
+
+            <!-- Opções de Entrega e Frete -->
+            <div class="checkout-section">
+                <h3>Entrega & Pagamento</h3>
+
+                <label for="customer-name">Seu Nome *</label>
+                <input type="text" id="customer-name" placeholder="Ex: João Silva" required>
+
+                <label for="delivery-type">Tipo de Entrega</label>
+                <select id="delivery-type" onchange="handleDeliveryChange()">
+                    <option value="entrega">Entrega (Delivery)</option>
+                    <option value="retirada">Retirar no Balcão (Grátis)</option>
+                </select>
+
+                <div id="delivery-fields">
+                    <label for="neighborhood">Bairro (Taxa de Entrega)</label>
+                    <select id="neighborhood" onchange="updateCartUI()">
+                        <option value="5.00" data-name="Centro">Centro - R$ 5,00</option>
+                        <option value="8.00" data-name="Bairro Novo">Bairro Novo - R$ 8,00</option>
+                        <option value="12.00" data-name="Zona Sul">Zona Sul - R$ 12,00</option>
+                    </select>
+
+                    <label for="address">Endereço Completo *</label>
+                    <input type="text" id="address" placeholder="Rua, número, complemento...">
+                </div>
+
+                <label for="payment-method">Forma de Pagamento</label>
+                <select id="payment-method" onchange="handlePaymentChange()">
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de Crédito/Débito">Cartão (Maquininha na entrega)</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+
+                <div id="change-field" class="hidden">
+                    <label for="change-for">Troco para quanto?</label>
+                    <input type="text" id="change-for" placeholder="Ex: R$ 50,00 (ou deixe em branco)">
+                </div>
+
+                <label for="notes">Observações</label>
+                <textarea id="notes" rows="2" placeholder="Ex: Tirar cebola, campainha estragada..."></textarea>
+            </div>
+
+            <!-- Resumo de Valores -->
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal-value">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Taxa de Entrega:</span>
+                    <span id="delivery-value">R$ 5,00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total-value">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido no WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
